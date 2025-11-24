@@ -10,6 +10,7 @@ const string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/projects/210-lab-36/
 
 // Fn prototypes
 void testDriver();
+int userMenu();
 
 int main() {
 
@@ -32,6 +33,21 @@ int main() {
     cout << "In-Order Traversal of Codes:" << endl;
     codeTree.displayInOrder();
 
+    // Menu loop
+    int choice = 0;
+    while (choice != 5) {
+        choice = userMenu();
+        switch (choice) {
+            case 1: {
+                userInsert(codeTree);
+                break;
+            }
+            case 2: {
+                userSearch(codeTree);
+                break;
+            }
+        }
+    }
 
     
     return 0;
@@ -56,4 +72,37 @@ void testDriver() {
     testTree.remove("charles");
     cout << "In-Order Traversal after removing 'charles':" << endl;
     testTree.displayInOrder();
+}
+
+int userMenu() {
+    // Display menu options
+    // Returns user choice int
+    cout << "Menu Options:" << endl;
+    cout << "\t1. Insert code" << endl;
+    cout << "\t2. Search for code" << endl;
+    cout << "\t3. Remove code" << endl;
+    cout << "\t4. Modify a code" << endl;
+    cout << "\t5. Exit" << endl;
+    cout << "Choose an option (1-5): ";
+    int choice;
+    cin >> choice;
+    return choice;
+}
+
+void userInsert(StrBinaryTree &tree) {
+    string newCode;
+    cout << "Enter code to insert: ";
+    cin >> newCode;
+    tree.insertNode(newCode);
+}
+
+void userSearch(StrBinaryTree &tree) {
+    string searchCode;
+    cout << "Enter code to search for: ";
+    cin >> searchCode;
+    if (tree.searchNode(searchCode)) {
+        cout << "Code found" << endl;
+    } else {
+        cout << "Code not found" << endl;
+    }
 }
