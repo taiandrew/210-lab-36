@@ -1,3 +1,7 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
 // Specification file for the StrBinaryTree class
 #ifndef STRBINARYTREE_H
 #define STRBINARYTREE_H
