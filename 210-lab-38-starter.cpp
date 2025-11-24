@@ -107,7 +107,7 @@ int userMenu() {
     cout << "\t4. Modify a code" << endl;
     cout << "\t5. Display codes in order" << endl;
     cout << "\t6. Exit" << endl;
-    cout << "Choose an option (1-7): ";
+    cout << "Choose an option (1-6): ";
     int choice;
     cin >> choice;
     return choice;
